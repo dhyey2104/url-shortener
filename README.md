@@ -20,13 +20,22 @@ A modern, fast, and feature-rich URL shortener built with FastAPI, React (Vite),
 
 ## 🚀 Setup Instructions
 
-### 1. Database & Cache (Docker)
-We use Docker Compose to run MySQL and Redis.
+### Option 1: Full Docker Setup (Recommended)
+You can run the entire stack (Frontend, Backend, DB, Redis) with a single command:
 ```bash
-docker-compose up -d
+docker-compose up --build -d
 ```
-*   **MySQL**: Running on port `33062`
-*   **Redis**: Running on port `6380`
+*   **Frontend**: [http://localhost:5173](http://localhost:5173)
+*   **API**: [http://localhost:8005](http://localhost:8005)
+*   **MySQL**: Running on port `33062` internally
+*   **Redis**: Running on port `6380` internally
+
+### Option 2: Manual Setup (Development)
+
+#### 1. Database & Cache (Docker)
+```bash
+docker-compose up -d db redis
+```
 
 ### 2. Backend (FastAPI)
 1. Navigate to the root directory.
