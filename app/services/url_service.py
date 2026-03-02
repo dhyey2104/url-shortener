@@ -15,10 +15,10 @@ def generate_short_code(length=6):
     return ''.join(random.choices(chars, k=length))
 
 
-def create_short_url(db: Session, original_url: str):
+def create_short_url(db: Session, original_url: str, user_id: int | None = None):
     original_url = normalize_url(original_url)
     # Step 1: Insert without short_code
-    db_url = URL(original_url=original_url)
+    db_url = URL(original_url=original_url, user_id=user_id)
     db.add(db_url)
 
     # Flush to get auto-generated ID without committing

@@ -8,6 +8,9 @@ from app.services import url_service
 from app.db.models import URL
 from app.core.redis_client import redis_client
 from app.core.rate_limiter import rate_limit
+from app.core.auth import get_current_user
+from app.db import models
+
 router = APIRouter()
 
 def get_db():
@@ -19,9 +22,9 @@ def get_db():
 
 
 @router.post("/shorten", response_model=URLResponse)
-def shorten_url(payload: URLCreate, db: Session = Depends(get_db),  _: None = Depends(rate_limit)):
-    print("URL Shortner route calleD")
-    db_url = url_service.create_short_url(db, payload.original_url)
+def shorten_url(payload: URLCreate, db: Session = Depends(get_db), current_user: models.User = Depends(get_current_user), _: None = Depends(rate_limit)):
+    print(f"URL Shortner route called by user: {current_user.username}")
+    db_url = url_service.create_short_url(db, payload.original_url, user_id=current_user.id)
     return {"short_url": f"http://localhost:8005/{db_url.short_code}"}
 
 

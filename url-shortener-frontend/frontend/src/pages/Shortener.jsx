@@ -16,6 +16,8 @@ import {
   MoreHorizontal
 } from "lucide-react"
 import { Link } from "react-router-dom"
+import { useAuth } from "../context/AuthContext"
+import { LogOut } from "lucide-react"
 import { shortenUrl } from "../services/api"
 import { clsx } from "clsx"
 import { twMerge } from "tailwind-merge"
@@ -25,6 +27,7 @@ function cn(...inputs) {
 }
 
 function Shortener() {
+  const { user, logout } = useAuth()
   const [url, setUrl] = useState("")
   const [shortUrl, setShortUrl] = useState("")
   const [error, setError] = useState("")
@@ -61,6 +64,10 @@ function Shortener() {
 
     } catch (err) {
       if (err.response) {
+        if (err.response.status === 401) {
+          logout()
+          return
+        }
         if (err.response.status === 429) {
           setError("Rate limit exceeded. Please try again later.")
         } else if (err.response.status === 400) {
@@ -138,9 +145,18 @@ function Shortener() {
           </div>
           <span className="font-medium">Go back</span>
         </Link>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-800/50 backdrop-blur-sm">
-          <ShieldCheck size={14} className="text-emerald-500" />
-          <span className="text-xs font-semibold text-zinc-400">Secure Service</span>
+        <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-900/50 border border-zinc-800/50 backdrop-blur-sm">
+            <ShieldCheck size={14} className="text-emerald-500" />
+            <span className="text-xs font-semibold text-zinc-400 text-nowrap">Secure Service</span>
+          </div>
+          <button
+            onClick={logout}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all text-white text-sm font-bold shadow-xl"
+          >
+            <LogOut size={16} />
+            <span className="hidden sm:inline">Logout</span>
+          </button>
         </div>
       </nav>
 
