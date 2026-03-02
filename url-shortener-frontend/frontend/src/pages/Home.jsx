@@ -1,5 +1,6 @@
 import { useNavigate, Link } from "react-router-dom"
 import { motion } from "framer-motion"
+import { useAuth } from "../context/AuthContext"
 import {
   Link as LinkIcon,
   ArrowRight,
@@ -8,11 +9,13 @@ import {
   BarChart3,
   Globe2,
   MousePointerClick,
-  Monitor
+  Monitor,
+  LogOut
 } from "lucide-react"
 
 function Home() {
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
 
   const features = [
     {
@@ -56,9 +59,22 @@ function Home() {
           <Link to="/features" className="hover:text-white transition-colors">Features</Link>
           <a href="#" className="hover:text-white transition-colors">Pricing</a>
           <Link to="/api" className="hover:text-white transition-colors">API</Link>
-          <button className="px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all text-white">
-            Sign In
-          </button>
+          {user ? (
+            <button
+              onClick={logout}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all text-white"
+            >
+              <LogOut size={16} />
+              Logout
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="px-5 py-2.5 rounded-full bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all text-white"
+            >
+              Sign In
+            </Link>
+          )}
         </div>
       </nav>
 
@@ -91,7 +107,10 @@ function Home() {
                 Get Started Free
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </button>
-              <button className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 font-bold text-lg transition-all">
+              <button
+                onClick={() => navigate("/demo")}
+                className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 font-bold text-lg transition-all"
+              >
                 View Demo
               </button>
             </div>
